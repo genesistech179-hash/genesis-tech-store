@@ -36,20 +36,19 @@ img{max-width:100%}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--font-body);
-  padding:calc(var(--hh,0px) + env(safe-area-inset-top,0px)) 0 var(--fh,0px)}
+  padding-block:12px 28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:8px}
-#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.wrap{max-width:none;margin:0;flex:1;display:flex;flex-direction:column}
-main#root{flex:1 0 auto;width:100%;max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 28px}
-:root{--gutter:max(16px,calc((100% - 1120px)/2),env(safe-area-inset-left,0px))}
+.wrap{max-width:1120px;margin:0 auto}
 svg{display:block}
 
 /* Header */
-.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 16px;
-  background:var(--surface);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px var(--gutter);box-shadow:var(--shadow)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 16px;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px 16px;box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand svg{width:46px;height:34px;flex:none}
 .brand b{display:block;font:800 18px/1.05 var(--font-display);letter-spacing:-.02em}
@@ -126,15 +125,6 @@ svg{display:block}
 .big{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(100%,340px);padding:16px 30px;border-radius:16px;color:#fff;font:700 19px var(--font-display);background:linear-gradient(180deg,var(--btn1),var(--btn2));box-shadow:0 8px 20px rgba(20,80,220,.3)}
 .big:hover{filter:brightness(1.06)}
 .big svg{width:24px;height:24px}
-.big{position:relative;overflow:hidden;border:0;cursor:pointer}
-.big .bt{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px}
-.big .fill{position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(255,255,255,.28)}
-.big.busy{pointer-events:none}
-.big.busy .fill{width:40%;animation:dlslide 1.1s ease-in-out infinite}
-.big.done{background:linear-gradient(180deg,#22a45d,#15803d)}
-.big.done .fill{animation:none;width:0}
-@keyframes dlslide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-@media (prefers-reduced-motion:reduce){.big.busy .fill{animation:none;width:100%}}
 .hint{margin:0;font-size:13.5px;color:var(--muted);text-align:center}
 .bar{display:flex;align-items:center;gap:12px;background:var(--surface2);border-radius:12px;padding:13px 16px;margin-top:8px}
 .bar svg{width:26px;height:26px;color:var(--btn2);flex:none}
@@ -158,7 +148,8 @@ svg{display:block}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--surface2);padding:2px 7px;border-radius:6px;user-select:all}
 
 /* Footer */
-.foot{position:relative;position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--navy);color:var(--navy-fg);border-radius:0;padding:22px var(--gutter) calc(22px + env(safe-area-inset-bottom,0px))}
+.foot{position:relative;overflow:hidden;margin-top:36px;background:var(--navy);color:var(--navy-fg);border-radius:24px;padding:30px 30px 22px}
+.foot::before{content:"";position:absolute;left:-10%;right:-10%;top:-26px;height:48px;border-radius:50%;background:rgba(42,116,255,.28)}
 .f-row{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:18px 28px;align-items:center}
 .foot .brand b{color:#fff}
 .foot .brand small{color:#8fb3ff}
@@ -168,13 +159,11 @@ svg{display:block}
 .social a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
 .social a:hover{background:rgba(255,255,255,.2)}
 .social svg{width:20px;height:20px}
-.social:empty{display:none}
-.foot .social{margin-bottom:16px}
-.f-bot{position:relative;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:12.5px}
+.f-bot{position:relative;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px}
 .f-bot nav{display:flex;gap:16px;flex-wrap:wrap}
 .f-bot a:hover{text-decoration:underline}
 
-.toast{position:fixed;left:50%;bottom:calc(var(--fh,0px) + 20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:min(92vw,420px);
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:min(92vw,420px);
   background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center}
 
 @media (max-width:960px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -243,106 +232,12 @@ label:focus-within .sr+*{outline:none}
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 4px 10px;margin-bottom:6px}
 .shot{flex:none;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2);scroll-snap-align:start;cursor:zoom-in}
 .shot img{display:block;height:200px;width:auto;max-width:none}
-.lightbox{position:fixed;inset:0;z-index:70;background:rgba(5,10,30,.94);display:grid;place-items:center;padding:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.lightbox img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain;transform-origin:center center;will-change:transform;touch-action:none;-webkit-user-drag:none;user-select:none;cursor:grab}
-.lightbox img.grabbing{cursor:grabbing}
-.lb-tools{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
-.lb-btn{min-width:42px;height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 18px/1 inherit;font-family:inherit;cursor:pointer}
-.lb-btn:active{background:rgba(255,255,255,.2)}
+.lightbox{position:fixed;inset:0;z-index:70;background:rgba(5,10,30,.9);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
 .lb-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1}
 .ico img{width:100%;height:100%;object-fit:cover;border-radius:22%;display:block}
 @media (max-width:700px){.fgrid{grid-template-columns:1fr}.shot img{height:160px}}
 
-/* Hak cipta satu baris */
-.f-bot span{white-space:nowrap;font-size:clamp(10px,3vw,12.5px)}
-.f-bot nav{gap:6px 16px}
-
-/* Tampilan isi lebih ringkas di HP */
-@media (max-width:700px){
-  body{font-size:13px}
-  main#root{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
-  .crumb{font-size:12.5px;margin:14px 2px 10px;gap:6px}
-  .crumb svg{width:14px;height:14px}
-  .detail,.prose{padding:16px;border-radius:16px}
-  .d-top{gap:10px}
-  .d-top .ico{width:72px;height:72px}
-  .d-top h1{font-size:22px}
-  .d-tag{font-size:14px;margin:4px 0 10px}
-  .facts{gap:10px 0}
-  .fact{padding:0 10px;gap:7px}
-  .fact svg{width:20px;height:20px}
-  .fact small{font-size:11px}
-  .fact b{font-size:13px}
-  .d-dl{margin:18px 0 14px;gap:8px}
-  .big{min-width:100%;padding:12px 20px;font-size:15px;border-radius:12px;gap:8px}
-  .big svg{width:19px;height:19px}
-  .hint{font-size:12px}
-  .bar{padding:10px 12px;gap:10px}
-  .bar h2{font-size:15px}
-  .bar svg{width:20px;height:20px}
-  .d-body{padding:12px 2px 0}
-  .d-body p{font-size:14px}
-  .d-body h3{font-size:15px;margin:14px 0 8px}
-  .feats{gap:8px}
-  .feats li{font-size:13.5px;gap:10px}
-  .feats svg{width:18px;height:18px}
-  .note{padding:12px 14px;gap:10px}
-  .note svg{width:20px;height:20px}
-  .note b{font-size:14px}
-  .note span{font-size:13px}
-  .prose h1{font-size:22px}
-  .prose h2{font-size:15px}
-  .hero{padding:22px 18px 44px;border-radius:16px;margin-top:12px}
-  .hero h1{font-size:24px}
-  .hero p{font-size:13.5px;margin:10px 0 16px}
-  .cta{font-size:13.5px;padding:10px 18px}
-  .sec-head{margin:24px 0 12px}
-  .sec-head h2{font-size:18px}
-  .pill{font-size:12px;padding:7px 12px}
-  .card{padding:12px 8px 10px;border-radius:14px}
-  .ico{width:56px;height:56px}
-  .d-top .ico{width:72px;height:72px}
-  .card b{font-size:13.5px}
-  .meta{font-size:11.5px}
-  .dl{font-size:12.5px;padding:8px}
-  .shot img{height:130px}
-}
-/* Header dan footer ringkas */
-.top{padding:6px var(--gutter);gap:2px 12px}
-.brand{gap:8px}
-.brand svg{width:34px;height:26px}
-.brand b{font-size:15px}
-.brand small{font-size:9.5px;margin-top:1px}
-.nav{gap:2px}
-.nav a,.nav .catbtn{padding:5px 10px;font-size:12.5px;gap:5px}
-.nav svg{width:13px;height:13px}
-.foot{padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom,0px))}
-.foot .social{margin-bottom:8px}
-.foot .social a{width:30px;height:30px}
-.foot .social svg{width:16px;height:16px}
-.f-bot{gap:2px 16px;line-height:1.5}
-.f-bot nav{gap:2px 14px;font-size:11.5px}
-/* Banner tetap landscape (teks kiri, gambar kanan) di HP maupun laptop */
-.hero-art{min-width:0;height:auto}
-@media (max-width:700px){
-  .hero{grid-template-columns:1.2fr .8fr;gap:6px;align-items:center;padding:16px 14px 34px;border-radius:14px;margin-top:10px}
-  .hero::after{width:200px;height:200px;right:-60px;bottom:-90px}
-  .hero h1{font-size:clamp(16px,5.2vw,22px);line-height:1.15}
-  .hero p{font-size:11.5px;line-height:1.45;margin:6px 0 10px;max-width:none}
-  .cta{font-size:12px;padding:7px 12px;gap:6px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-  .cta svg{width:14px;height:14px}
-  .hero-art{justify-self:end;width:100%;max-width:none}
-  .dots{left:14px;bottom:12px;gap:6px}
-  .dots button{width:7px;height:7px}
-  .dots button[aria-current="true"]{width:18px}
-}
-/* Admin di header, paling kanan */
-.nav .n-admin{margin-left:auto}
-.nav{flex-wrap:nowrap}
-@media (min-width:701px){.nav{justify-content:flex-start}}
-main#root{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
-.prose a{color:var(--link);font-weight:600}
-.prose .tagline{margin-top:18px;padding:12px 16px;border-left:4px solid var(--link);background:var(--surface2);border-radius:0 12px 12px 0;font-weight:600;font-style:italic}
 </style>
 </head>
 <body>
@@ -401,7 +296,8 @@ I.img='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="
 I.plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 
-var HEADER="<header class=\"top\">\n    <a class=\"brand\" href=\"#beranda\" aria-label=\"Genesis Tech Store, ke beranda\">\n      <svg viewBox=\"0 0 64 48\" aria-hidden=\"true\"><defs><linearGradient id=\"lg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3b8bff\"/><stop offset=\"1\" stop-color=\"#0b46c9\"/></linearGradient></defs><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"url(#lg)\"/><circle cx=\"34\" cy=\"20\" r=\"17\" fill=\"url(#lg)\"/><circle cx=\"48\" cy=\"31\" r=\"12\" fill=\"url(#lg)\"/><rect x=\"20\" y=\"30\" width=\"28\" height=\"13\" fill=\"url(#lg)\"/><rect x=\"30\" y=\"13\" width=\"7\" height=\"17\" rx=\"1\" fill=\"#fff\"/><path d=\"M23 28h21l-10.5 11z\" fill=\"#fff\"/></svg>\n      <span><b>Genesis Tech Store</b><small>Pusat Download Aplikasi</small></span>\n    </a>\n    <nav class=\"nav\" aria-label=\"Menu utama\">\n      <a href=\"#beranda\" id=\"n-home\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3 2 12h3v8h5v-5h4v5h5v-8h3z\"/></svg>Beranda</a>\n      <a href=\"#tentang\" id=\"n-about\">Tentang</a>\n      <a href=\"#bantuan\" id=\"n-help\">Bantuan</a>\n      <a href=\"#admin\" id=\"n-admin\" class=\"n-admin\">Admin</a>\n    </nav>\n  </header>";
+var HEADER="<header class=\"top\">\n    <a class=\"brand\" href=\"#beranda\" aria-label=\"Genesis Tech Store, ke beranda\">\n      <svg viewBox=\"0 0 64 48\" aria-hidden=\"true\"><defs><linearGradient id=\"lg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3b8bff\"/><stop offset=\"1\" stop-color=\"#0b46c9\"/></linearGradient></defs><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"url(#lg)\"/><circle cx=\"34\" cy=\"20\" r=\"17\" fill=\"url(#lg)\"/><circle cx=\"48\" cy=\"31\" r=\"12\" fill=\"url(#lg)\"/><rect x=\"20\" y=\"30\" width=\"28\" height=\"13\" fill=\"url(#lg)\"/><rect x=\"30\" y=\"13\" width=\"7\" height=\"17\" rx=\"1\" fill=\"#fff\"/><path d=\"M23 28h21l-10.5 11z\" fill=\"#fff\"/></svg>\n      <span><b>Genesis Tech Store</b><small>Pusat Download Aplikasi</small></span>\n    </a>\n    <nav class=\"nav\" aria-label=\"Menu utama\">\n      <a href=\"#beranda\" id=\"n-home\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3 2 12h3v8h5v-5h4v5h5v-8h3z\"/></svg>Beranda</a>\n      <div class=\"cat\">\n        <button class=\"catbtn\" id=\"catbtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Kategori <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6z\"/></svg></button>\n        <div class=\"menu\" id=\"catmenu\" hidden></div>\n      </div>\n      <a href=\"#tentang\" id=\"n-about\">Tentang</a>\n      <a href=\"#bantuan\" id=\"n-help\">Bantuan</a>\n    </nav>\n    <form class=\"search\" id=\"searchform\" role=\"search\">\n      <input id=\"q\" type=\"search\" placeholder=\"Cari aplikasi...\" aria-label=\"Cari aplikasi\" autocomplete=\"off\">\n      <button type=\"submit\" aria-label=\"Cari\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/></svg></button>\n    </form>\n  </header>";
+var FOOTER="<footer class=\"foot\">\n    <div class=\"f-row\">\n      <div class=\"brand\">\n        <svg viewBox=\"0 0 64 48\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"30\" r=\"14\" fill=\"url(#lg)\"/><circle cx=\"34\" cy=\"20\" r=\"17\" fill=\"url(#lg)\"/><circle cx=\"48\" cy=\"31\" r=\"12\" fill=\"url(#lg)\"/><rect x=\"20\" y=\"30\" width=\"28\" height=\"13\" fill=\"url(#lg)\"/><rect x=\"30\" y=\"13\" width=\"7\" height=\"17\" rx=\"1\" fill=\"#fff\"/><path d=\"M23 28h21l-10.5 11z\" fill=\"#fff\"/></svg>\n        <span><b>Genesis Tech Store</b><small>Pusat Download Aplikasi</small></span>\n      </div>\n      <p class=\"f-tag\">Download aplikasi dengan aman, cepat dan mudah.</p>\n      <div class=\"social\" id=\"social\"></div>\n    </div>\n    <div class=\"f-bot\">\n      <span>© 2026 Genesis Tech Store. Semua hak cipta dilindungi.</span>\n      <nav aria-label=\"Tautan footer\"><a href=\"#tentang\">Tentang</a><a href=\"#privasi\">Kebijakan Privasi</a><a href=\"#bantuan\">Kontak</a><a href=\"#admin\">Admin</a></nav>\n    </div>\n  </footer>";
 var SOC={"YouTube":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z\"/></svg>","Facebook":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z\"/></svg>","Telegram":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M21.9 4.4 18.7 19c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 12.7 1.8 11.2c-1-.3-1-1 .2-1.5L20.400 2.600c.9-.3 1.700.2 1.500 1.800z\"/></svg>"};
 
 var $=function(s){return document.querySelector(s)};
@@ -437,20 +333,10 @@ var state={cat:'Semua',q:''},timer=null,slide=0,lastView='';
 var saving=false,draft=null,editing=false,curApp=null;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-$('#app').innerHTML='<div class="wrap">'+HEADER+'<main id="root"></main></div>'+
+$('#app').innerHTML='<div class="wrap">'+HEADER+'<main id="root"></main>'+FOOTER+'</div>'+
   '<div class="toast" id="toast" hidden role="status"></div>'+
-  '<div class="lightbox" id="lb" hidden><button class="lb-x" type="button" aria-label="Tutup pratinjau">&times;</button><img id="lbimg" alt="Pratinjau aplikasi" draggable="false"><div class="lb-tools"><button class="lb-btn" type="button" data-z="out" aria-label="Perkecil">&minus;</button><button class="lb-btn" type="button" data-z="reset" aria-label="Ukuran awal">1&times;</button><button class="lb-btn" type="button" data-z="in" aria-label="Perbesar">+</button></div></div>';
-root=$('#root');
-/* Header dan footer tetap di layar; ukurannya diukur agar isi halaman tidak tertutup. */
-function measure(){
-  var t=document.querySelector('.top'),f=document.querySelector('.foot'),st=document.documentElement.style;
-  if(t)st.setProperty('--hh',t.offsetHeight+'px');
-  st.setProperty('--fh',f?f.offsetHeight+'px':'0px');
-}
-measure();
-if(window.ResizeObserver){var ro=new ResizeObserver(measure);ro.observe(document.querySelector('.top'))}
-window.addEventListener('resize',measure);window.addEventListener('load',measure);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+  '<div class="lightbox" id="lb" hidden><button class="lb-x" type="button" aria-label="Tutup pratinjau">&times;</button><img id="lbimg" alt="Pratinjau aplikasi"></div>';
+root=$('#root');q=$('#q');
 
 /* ---------- Ikon dan kartu ---------- */
 function letterIcon(name){
@@ -494,30 +380,14 @@ function homeHTML(){
    '<button class="pill" id="all">Lihat Semua '+I.arrow+'</button></span></div>'+
    '<div class="apps" id="grid">'+gridHTML()+'</div></section>';
 }
-/* Unduhan dimulai tanpa pindah halaman. Persentase asli tidak bisa dibaca dari GitHub (diblokir CORS), jadi tombol menampilkan status. */
-function startDownload(b,url){
-  if(b.classList.contains('busy'))return;
-  var bl=b.querySelector('.bl'),hint=document.querySelector('.d-dl .hint'),old=bl.textContent,oldHint=hint?hint.textContent:'';
-  var a=document.createElement('a');a.href=url;a.rel='noopener noreferrer';
-  if(/^https:\/\/github\.com\//i.test(url))a.download='';else a.target='_blank';
-  a.style.display='none';document.body.appendChild(a);a.click();
-  setTimeout(function(){a.remove()},1000);
-  b.classList.add('busy');b.classList.remove('done');bl.textContent='Memulai unduhan...';
-  setTimeout(function(){
-    b.classList.add('done');bl.textContent='Unduhan dimulai';
-    if(hint)hint.textContent='Lihat progres unduhan di bilah atau notifikasi unduhan browser Anda.';
-  },2500);
-  setTimeout(function(){
-    b.classList.remove('busy','done');bl.textContent=old;if(hint)hint.textContent=oldHint;
-  },9000);
-}
 function detailHTML(a){
   var others=APPS.filter(function(x){return x.id!==a.id}).slice(0,4);
   var shots=(a.shots&&a.shots.length)?'<div class="bar">'+I.img+'<h2>Pratinjau Aplikasi</h2></div><div class="shots">'+
     a.shots.map(function(s,i){return '<button type="button" class="shot" data-i="'+i+'" aria-label="Perbesar pratinjau '+(i+1)+'"><img src="'+esc(s)+'" alt="Pratinjau '+esc(a.name)+' '+(i+1)+'"></button>'}).join('')+'</div>':'';
   var feats=(a.feats&&a.feats.length)?'<h3>Fitur Utama:</h3><ul class="feats">'+a.feats.map(function(f){return '<li>'+I.check+'<span>'+esc(f)+'</span></li>'}).join('')+'</ul>':'';
   var note=a.note?'<div class="note">'+I.info+'<div><b>Catatan:</b><span>'+esc(a.note)+'</span></div></div>':'';
-  var btn='<button class="big" id="bigdl" type="button"'+(safeUrl(a.url)?' data-dl="'+esc(dlUrl(a.url))+'"':'')+'><span class="fill" aria-hidden="true"></span><span class="bt">'+I.dl+'<span class="bl">Download Sekarang</span></span></button>';
+  var btn=safeUrl(a.url)?'<a class="big" id="bigdl" href="'+esc(dlUrl(a.url))+'" target="_blank" rel="noopener noreferrer">'+I.dl+'Download Sekarang</a>'
+    :'<button class="big" id="bigdl" type="button">'+I.dl+'Download Sekarang</button>';
   return '<nav class="crumb" aria-label="Jejak halaman"><a href="#beranda">'+I.home+'Beranda</a>'+I.chev.replace('<svg','<svg style="width:14px;height:14px"')+'<span>'+esc(a.name)+'</span>'+
    (hasToken()?'<a class="pill" style="margin-left:auto" href="#admin-edit-'+esc(a.id)+'">Edit aplikasi</a>':'')+'</nav>'+
    '<article class="detail"><div class="d-top">'+ico(a)+'<div><h1>'+esc(a.name)+'</h1><p class="d-tag">'+esc(a.tag||'')+'</p>'+
@@ -530,19 +400,11 @@ function detailHTML(a){
    '<div class="d-body"><p>'+esc(a.desc||'')+'</p>'+feats+note+'</div></article>'+
    (others.length?'<div class="sec-head"><h2>Aplikasi Lainnya</h2></div><div class="apps">'+others.map(card).join('')+'</div>':'');
 }
-function contactHTML(){
-  var st=DATA.site||{},em=st.email||'',out='',soc='';
-  if(em)out+='<p>Kirim pertanyaan ke <a class="mono" href="mailto:'+esc(em)+'">'+esc(em)+'</a></p>';
-  [['youtube','YouTube'],['facebook','Facebook'],['telegram','Telegram']].forEach(function(q){
-    if(safeUrl(st[q[0]]))soc+=(soc?' &middot; ':'')+'<a href="'+esc(st[q[0]])+'" target="_blank" rel="noopener noreferrer">'+q[1]+'</a>';
-  });
-  if(soc)out+='<p>'+(em?'Atau hubungi lewat: ':'Hubungi kami lewat: ')+soc+'</p>';
-  return out||'<p>Informasi kontak belum tersedia.</p>';
-}
 function proseHTML(k){
+  var em=(DATA.site&&DATA.site.email)||'';
   var P={
-   tentang:'<h1>Tentang Genesis Tech Store</h1><p>Genesis Tech Store berawal dari pemikiran seseorang yang senang mencoba hal baru, mengeksplorasi teknologi, dan menciptakan sesuatu yang bermanfaat.</p><p>Berangkat dari visi untuk mempermudah pekerjaan dan aktivitas sehari-hari, berbagai aplikasi dikembangkan sebagai solusi yang praktis, sederhana, dan mudah digunakan.</p><p>Website ini hadir sebagai pusat unduhan untuk memudahkan pengguna menemukan dan mendapatkan berbagai aplikasi yang dikembangkan oleh Genesis Tech Store.</p><p class=\"tagline\">Berawal dari ide, dikembangkan dengan kreativitas, dan hadir untuk mempermudah aktivitas.</p>',
-   bantuan:'<h1>Bantuan</h1><h2>Cara mengunduh</h2><p>Pilih aplikasi di beranda, buka halaman detailnya, lalu tekan Download Sekarang.</p><h2>Aplikasi tidak bisa dibuka</h2><p>Periksa spesifikasi minimum pada bagian Catatan di halaman aplikasi, lalu jalankan berkas sebagai administrator.</p><h2>Kontak</h2>'+contactHTML(),
+   tentang:'<h1>Tentang Genesis Tech Store</h1><p>Genesis Tech Store adalah pusat download aplikasi untuk sekolah dan pengguna umum. Setiap aplikasi punya halaman sendiri berisi ukuran file, versi, format, dan penjelasan fitur, sehingga Anda tahu apa yang diunduh sebelum menekan tombol.</p><h2>Yang tersedia</h2><p>Aplikasi pendidikan, alat bantu, dan game untuk Windows. Berkas berformat <span class="mono">.exe</span>.</p>',
+   bantuan:'<h1>Bantuan</h1><h2>Cara mengunduh</h2><p>Pilih aplikasi di beranda, buka halaman detailnya, lalu tekan Download Sekarang.</p><h2>Aplikasi tidak bisa dibuka</h2><p>Periksa spesifikasi minimum pada bagian Catatan di halaman aplikasi, lalu jalankan berkas sebagai administrator.</p><h2>Kontak</h2><p>'+(em?'Kirim pertanyaan ke <span class="mono">'+esc(em)+'</span>':'Hubungi kami lewat media sosial di bagian bawah halaman.')+'</p>',
    privasi:'<h1>Kebijakan Privasi</h1><p>Genesis Tech Store tidak meminta akun untuk mengunduh aplikasi. Data pencarian hanya diproses di peramban Anda dan tidak dikirim ke server.</p><h2>Berkas unduhan</h2><p>Periksa ukuran dan versi berkas sebelum menjalankannya. Unduh hanya dari halaman resmi aplikasi di Genesis Tech Store.</p>'
   };
   return box(P[k]);
@@ -646,7 +508,7 @@ function syncFromRepo(){
   if(!hasToken())return;
   repoData().then(function(d){
     if(saving)return;
-    DATA=d;APPS=d.apps;buildMenu();renderSocial();
+    DATA=d;APPS=d.apps;applyLive();buildMenu();renderSocial();
     var h=location.hash.slice(1);
     if(h==='admin')route();
   }).catch(function(){});
@@ -655,7 +517,7 @@ function persist(op,msg,message,onFail){
   if(saving)return;
   saving=true;setBusy(true);
   commit(op,message||'Perbarui data Genesis Tech Store').then(function(disp){
-    saving=false;DATA=disp;APPS=disp.apps;buildMenu();renderSocial();setBusy(false);
+    saving=false;DATA=disp;APPS=disp.apps;applyLive();buildMenu();renderSocial();setBusy(false);
     toast(msg+' Web akan diperbarui dalam sekitar 1 sampai 2 menit.',7000);
     if(location.hash!=='#admin')location.hash='admin';else route();
   }).catch(function(e){saving=false;setBusy(false);toast(errMsg(e),6500);if(onFail)onFail()});
@@ -711,7 +573,7 @@ function formHTML(){
    fld('f-ver','Versi',d.ver,'placeholder="v1.0.0" autocomplete="off"')+
    fld('f-fmt','Format file',d.fmt,'placeholder=".exe" autocomplete="off"')+
    fld('f-tag','Judul singkat',d.tag,'placeholder="Aplikasi Pelaporan ..." autocomplete="off"')+
-   '<div class="f full">'+fld('f-url','Link download',d.url,'type="url" inputmode="url" placeholder="https://drive.google.com/file/d/..." autocomplete="off"','Tempel link Google Drive (atur ke &quot;Siapa saja yang memiliki link&quot;), GitHub Releases, atau lainnya. Link Drive otomatis diubah menjadi link unduh langsung.')+'</div>'+
+   '<div class="f full">'+fld('f-url','Link download',d.url,'type="url" inputmode="url" placeholder="https://drive.google.com/file/d/..." autocomplete="off"','Tempel link Google Drive (atur ke &quot;Siapa saja yang memiliki link&quot;), GitHub Releases, atau lainnya. Link Drive otomatis diubah menjadi link unduh langsung. Untuk link GitHub Releases, versi, ukuran, dan link unduh di web otomatis mengikuti rilis terbaru.')+'</div>'+
    area('f-desc','Deskripsi',d.desc,5)+
    area('f-feats','Fitur utama',(d.feats||[]).join('\n'),5,'Satu fitur per baris.')+
    fld('f-note','Catatan (opsional)',d.note,'autocomplete="off"')+
@@ -934,7 +796,11 @@ function setSlide(i){
 function toast(msg,ms){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},ms||4200)}
 function goList(){var e=$('#daftar');if(e)e.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 function refreshGrid(){var g=$('#grid');if(g){g.innerHTML=gridHTML();$('#lh').textContent=listHead()}}
-function buildMenu(){}
+function buildMenu(){
+  if(cats().indexOf(state.cat)<0)state.cat='Semua';
+  $('#catmenu').innerHTML=cats().map(function(c){return '<button data-c="'+esc(c)+'"'+(c===state.cat?' aria-current="true"':'')+'>'+esc(c)+'</button>'}).join('');
+  $('#catbtn').classList.toggle('on',state.cat!=='Semua');
+}
 function goHome(then){
   var h=location.hash.slice(1);
   if(h===''||h==='beranda'){route();if(then)then()}
@@ -965,17 +831,13 @@ function route(){
   $('#n-home').classList.toggle('on',view==='home');
   $('#n-about').classList.toggle('on',view==='tentang');
   $('#n-help').classList.toggle('on',view==='bantuan');
-  $('#n-admin').classList.toggle('on',view.indexOf('admin')===0);
   document.title=app?app.name+' | Genesis Tech Store':'Genesis Tech Store';
   if(view!==lastView)window.scrollTo(0,0);
   lastView=view;
   if(view==='home'){setSlide(0);if(!reduce)timer=setInterval(function(){setSlide(slide+1)},5500)}
   if(app){
     var b=$('#bigdl');
-    if(b)b.addEventListener('click',function(){
-      if(!b.dataset.dl){toast('Link download '+app.name+' belum tersedia.');return}
-      startDownload(b,b.dataset.dl);
-    });
+    if(b&&b.tagName==='BUTTON')b.addEventListener('click',function(){toast('Link download '+app.name+' belum tersedia.')});
   }
   if(after)after();
 }
@@ -984,12 +846,9 @@ document.addEventListener('click',function(e){
   var t=e.target;if(!t.closest)return;
   var dot=t.closest('#dots button');if(dot){clearInterval(timer);setSlide(+dot.dataset.i);return}
   if(t.closest('#cta')){goList();return}
-  if(t.closest('#all')){state.cat='Semua';state.q='';buildMenu();refreshGrid();return}
-  var shot=t.closest('.shot');if(shot&&curApp){lbReset();$('#lbimg').src=curApp.shots[+shot.dataset.i];$('#lb').hidden=false;return}
-  var zb=t.closest('.lb-btn');
-  if(zb){var m=zb.dataset.z;if(m==='reset')lbReset();else zoomAt(Z.s*(m==='in'?1.5:1/1.5),0,0);return}
-  if(t.closest('.lb-x')){$('#lb').hidden=true;return}
-  if(t.closest('#lb'))return;
+  if(t.closest('#all')){state.cat='Semua';state.q='';q.value='';buildMenu();refreshGrid();return}
+  var shot=t.closest('.shot');if(shot&&curApp){$('#lbimg').src=curApp.shots[+shot.dataset.i];$('#lb').hidden=false;return}
+  if(t.closest('#lb')){$('#lb').hidden=true;return}
   var del=t.closest('[data-del]');
   if(del){
     if(del.dataset.armed){
@@ -1002,79 +861,82 @@ document.addEventListener('click',function(e){
     else{del.dataset.armed='1';del.textContent='Ya, hapus';setTimeout(function(){if(del.isConnected){delete del.dataset.armed;del.textContent='Hapus'}},4000)}
     return;
   }
+  var cb=t.closest('#catbtn'),menu=$('#catmenu');
+  if(cb){var open=menu.hidden;menu.hidden=!open;cb.setAttribute('aria-expanded',String(open));return}
+  var item=t.closest('#catmenu button');
+  if(item){state.cat=item.dataset.c;buildMenu();menu.hidden=true;$('#catbtn').setAttribute('aria-expanded','false');goHome(function(){refreshGrid();goList()});return}
+  if(!menu.hidden){menu.hidden=true;$('#catbtn').setAttribute('aria-expanded','false')}
 });
-
-/* ===== Zoom gambar pratinjau (cubit 2 jari, geser, ketuk 2x, roda mouse) ===== */
-var Z={s:1,x:0,y:0,max:6,pts:{},d0:0,s0:1,mx:0,my:0,moved:false,tapT:0,sx:0,sy:0,tgt:null};
-function lbApply(){var im=$('#lbimg');if(im)im.style.transform='translate('+Z.x+'px,'+Z.y+'px) scale('+Z.s+')'}
-function lbReset(){Z.s=1;Z.x=0;Z.y=0;Z.pts={};Z.moved=false;lbApply()}
-function lbClamp(){
-  var im=$('#lbimg'),lb=$('#lb');
-  if(Z.s<=1.001){Z.s=1;Z.x=0;Z.y=0;return}
-  var mx=Math.max(0,(im.offsetWidth*Z.s-lb.clientWidth)/2)+40,
-      my=Math.max(0,(im.offsetHeight*Z.s-lb.clientHeight)/2)+40;
-  Z.x=Math.max(-mx,Math.min(mx,Z.x));Z.y=Math.max(-my,Math.min(my,Z.y));
-}
-function zoomAt(ns,fx,fy){
-  ns=Math.max(1,Math.min(Z.max,ns));var k=ns/Z.s;
-  Z.x=fx-(fx-Z.x)*k;Z.y=fy-(fy-Z.y)*k;Z.s=ns;lbClamp();lbApply();
-}
-function lbRel(cx,cy){var r=$('#lb').getBoundingClientRect();return{x:cx-r.left-r.width/2,y:cy-r.top-r.height/2}}
-function lbPts(){return Object.keys(Z.pts).map(function(k){return Z.pts[k]})}
-document.addEventListener('pointerdown',function(e){
-  var lb=e.target.closest&&e.target.closest('#lb');
-  if(!lb||lb.hidden||e.target.closest('.lb-btn,.lb-x'))return;
-  Z.pts[e.pointerId]={x:e.clientX,y:e.clientY};
-  var ps=lbPts();
-  if(ps.length===1){Z.moved=false;Z.sx=e.clientX;Z.sy=e.clientY;Z.tgt=e.target}
-  else if(ps.length===2){
-    Z.d0=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1;Z.s0=Z.s;
-    Z.mx=(ps[0].x+ps[1].x)/2;Z.my=(ps[0].y+ps[1].y)/2;Z.moved=true;
-  }
-  if(Z.s>1)$('#lbimg').classList.add('grabbing');
-},true);
-document.addEventListener('pointermove',function(e){
-  var p=Z.pts[e.pointerId];if(!p)return;
-  var ps=lbPts();
-  if(ps.length>=2){
-    p.x=e.clientX;p.y=e.clientY;ps=lbPts();
-    var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1,
-        mx=(ps[0].x+ps[1].x)/2,my=(ps[0].y+ps[1].y)/2;
-    Z.x+=mx-Z.mx;Z.y+=my-Z.my;Z.mx=mx;Z.my=my;
-    var f=lbRel(mx,my);zoomAt(Z.s0*d/Z.d0,f.x,f.y);
-  }else{
-    var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
-    if(Math.hypot(e.clientX-Z.sx,e.clientY-Z.sy)>6)Z.moved=true;
-    if(Z.s>1){Z.x+=dx;Z.y+=dy;lbClamp();lbApply()}
-  }
-});
-function lbUp(e){
-  var p=Z.pts[e.pointerId];if(!p)return;
-  var was=lbPts().length;delete Z.pts[e.pointerId];
-  var im=$('#lbimg');if(im)im.classList.remove('grabbing');
-  var rest=lbPts();
-  if(rest.length===1){Z.sx=rest[0].x;Z.sy=rest[0].y;Z.moved=true}
-  if(was!==1||Z.moved||e.type==='pointercancel')return;
-  var onImg=Z.tgt&&Z.tgt.id==='lbimg',now=Date.now();
-  if(onImg){
-    if(now-Z.tapT<320){
-      Z.tapT=0;
-      if(Z.s>1)lbReset();else{var f=lbRel(e.clientX,e.clientY);zoomAt(2.5,f.x,f.y)}
-    }else Z.tapT=now;
-  }else{$('#lb').hidden=true}
-}
-document.addEventListener('pointerup',lbUp);
-document.addEventListener('pointercancel',lbUp);
-document.addEventListener('wheel',function(e){
-  var lb=e.target.closest&&e.target.closest('#lb');if(!lb||lb.hidden)return;
-  e.preventDefault();var f=lbRel(e.clientX,e.clientY);
-  zoomAt(Z.s*(e.deltaY<0?1.18:1/1.18),f.x,f.y);
-},{passive:false});
-window.addEventListener('resize',function(){lbClamp();lbApply()});
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){$('#lb').hidden=true}
+  if(e.key==='Escape'){var m=$('#catmenu');m.hidden=true;$('#catbtn').setAttribute('aria-expanded','false');$('#lb').hidden=true}
 });
+q.addEventListener('input',function(){state.q=q.value;goHome(function(){refreshGrid()})});
+$('#searchform').addEventListener('submit',function(e){e.preventDefault();state.q=q.value;goHome(function(){refreshGrid();goList()})});
 window.addEventListener('hashchange',route);
+
+/* ---------- Versi, ukuran, dan link otomatis dari GitHub Releases ----------
+   Untuk aplikasi yang Link download-nya dari GitHub Releases, halaman membaca rilis
+   terbaru langsung dari GitHub saat dibuka. Versi, ukuran, dan link unduh di web
+   selalu mengikuti rilis; apps.json hanya jadi cadangan bila GitHub tidak terjangkau.
+   Rilis yang dipilih: yang terbaru dan memuat berkas dengan nama yang sama seperti di Link download. */
+var LIVE={},LIVE_TTL=10*60*1000;
+function ghRel(a){
+  var m=String((a&&a.url)||'').split(/[?#]/)[0].match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/(?:download\/[^/]+|latest\/download)\/([^/]+)$/i);
+  return m?{repo:m[1]+'/'+m[2],file:decodeURIComponent(m[3])}:null;
+}
+function relKey(g){return g.repo+'|'+g.file}
+function loadReleases(repo){
+  var ck='gts-rel:'+repo,cached=null;
+  try{cached=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
+  if(cached&&cached.list&&Date.now()-cached.t<LIVE_TTL)return Promise.resolve(cached.list);
+  return fetch('https://api.github.com/repos/'+repo+'/releases?per_page=30',{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+    .then(function(j){
+      var list=(j||[]).filter(function(x){return x&&!x.draft&&!x.prerelease}).map(function(x){
+        return {tag:x.tag_name,assets:(x.assets||[]).map(function(z){return {name:z.name,size:z.size,url:z.browser_download_url}})};
+      });
+      try{localStorage.setItem(ck,JSON.stringify({t:Date.now(),list:list}))}catch(e){}
+      return list;
+    })
+    .catch(function(){return cached&&cached.list?cached.list:null});
+}
+function pickRelease(list,file){
+  for(var i=0;i<list.length;i++){
+    var a=(list[i].assets||[]).filter(function(z){return z.name===file})[0];
+    if(a)return {ver:verOf(list[i].tag)||list[i].tag,size:fmtBytes(a.size),url:a.url};
+  }
+  return null;
+}
+function applyLive(){
+  APPS.forEach(function(a){
+    var g=ghRel(a),l=g&&LIVE[relKey(g)];
+    if(!l)return;
+    if(l.ver)a.ver=l.ver;
+    if(l.size)a.size=l.size;
+    if(safeUrl(l.url))a.url=l.url;
+  });
+}
+function refreshLive(){
+  var repos={};
+  APPS.forEach(function(a){var g=ghRel(a);if(g)repos[g.repo]=1});
+  Object.keys(repos).forEach(function(repo){
+    loadReleases(repo).then(function(list){
+      if(!list)return;
+      var changed=false;
+      APPS.forEach(function(a){
+        var g=ghRel(a);
+        if(!g||g.repo!==repo)return;
+        var p=pickRelease(list,g.file);
+        if(p){LIVE[relKey(g)]=p;changed=true}
+      });
+      if(!changed)return;
+      applyLive();
+      var h=location.hash.slice(1);
+      if(h.indexOf('admin')===0||saving)return;
+      buildMenu();route();
+    });
+  });
+}
 
 route();
 fetch('apps.json?v='+Date.now(),{cache:'no-store'}).then(function(r){
@@ -1082,7 +944,7 @@ fetch('apps.json?v='+Date.now(),{cache:'no-store'}).then(function(r){
   return r.json();
 }).then(function(d){
   DATA=d||{};if(!DATA.site)DATA.site={};if(!DATA.apps)DATA.apps=[];APPS=DATA.apps;
-  loaded=true;buildMenu();renderSocial();route();syncFromRepo();
+  loaded=true;buildMenu();renderSocial();route();syncFromRepo();refreshLive();
 }).catch(function(){
   loadError=location.protocol==='file:'?'File apps.json tidak bisa dibaca saat halaman dibuka langsung dari komputer. Pasang di GitHub Pages atau Netlify, atau jalankan server lokal.':'File apps.json tidak ditemukan atau rusak. Pastikan file itu ada di folder yang sama dengan index.html.';
   route();
