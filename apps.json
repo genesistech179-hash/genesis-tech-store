@@ -1,6 +1,22 @@
 {
   "apps": [
     {
+      "id": "rapor-sekolahku",
+      "name": "RAPOR SEKOLAHKU",
+      "cat": "Pendidikan",
+      "size": "",
+      "ver": "v1.0.0",
+      "fmt": ".exe",
+      "tag": "Alat pembuat rapor",
+      "desc": "",
+      "feats": [],
+      "note": "",
+      "url": "https://github.com/genesistech179-hash/genesis-tech-store/releases/tag/RAPORSEKOLAHKU-v.0.0.0",
+      "icon": "",
+      "iconImg": "img/rapor-sekolahku-ikon-73xa0e.png",
+      "shots": []
+    },
+    {
       "id": "lapor-bosp",
       "name": "LAPOR BOSP",
       "cat": "Pendidikan, Keuangan",
